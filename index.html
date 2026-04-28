@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Insight or evolution? | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --accent: #2c6e5c;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .mc-option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 0.73rem;
+            border: 1px solid #e9edf2;
+        }
+        .mc-option input { accent-color: var(--accent); margin: 0; }
+        .summary-select {
+            display: inline-block;
+            width: 130px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-select select {
+            width: 100%;
+            padding: 5px 8px;
+            font-size: 0.7rem;
+            border-radius: 40px;
+            border: 1.5px solid #d0dae5;
+            background: white;
+            font-weight: 500;
+        }
+        .yn-radio-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .yn-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        .question-block {
+            margin-bottom: 18px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 6px;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+        }
+        .btn-submit:hover { background: #1e5a48; transform: scale(0.98); }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show { display: block; }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+        }
+        .word-bank {
+            background: #fff6e0;
+            border-radius: 14px;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            font-size: 0.7rem;
+        }
+        .summary-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-align: center;
+            margin: 10px 0 12px 0;
+            color: #1f3e48;
+            background: #f0f4fa;
+            padding: 6px 0;
+            border-radius: 30px;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-lightbulb"></i> Insight or evolution?</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> Cambridge 17 Test 2 Passage 3</span>
+            </div>
+        </div>
+        <p><strong>READING PASSAGE 3</strong></p>
+        <p><em>You should spend about 20 minutes on <strong>Questions 27–40</strong>, which are based on Reading Passage 3 below.</em></p>
+        <p><strong>Insight or evolution?</strong></p>
+        <p><em>Two scientists consider the origins of discoveries and other innovative behavior</em></p>
+        <p>Scientific discovery is popularly believed to result from the sheer genius of such intellectual stars as naturalist Charles Darwin and theoretical physicist Albert Einstein. Our view of such unique contributions to science often disregards the person's prior experience and the efforts of their lesser‑known predecessors. Conventional wisdom also places great weight on insight in promoting breakthrough scientific achievements, as if ideas spontaneously pop into someone's head -- fully formed and functional.</p>
+        <p>There may be some limited truth to this view. However, we believe that it largely misrepresents the real nature of scientific discovery, as well as that of creativity and innovation in many other realms of human endeavor.</p>
+        <p>Setting aside such greats as Darwin and Einstein -- whose monumental contributions are duly celebrated -- we suggest that innovation is more a process of trial and error, where two steps forward may sometimes come with one step back, as well as one or more steps to the right or left. This evolutionary view of human innovation undermines the notion of creative genius and recognizes the cumulative nature of scientific progress.</p>
+        <p>Consider one unheralded scientist: John Nicholson, a mathematical physicist working in the 1910s who postulated the existence of 'proto-elements' in outer space. By combining different numbers of weights of these proto-elements' atoms, Nicholson could recover the weights of all the elements in the then-known periodic table. These successes are all the more noteworthy given the fact that Nicholson was wrong about the presence of proto-elements: they do not actually exist. Yet, amid his often fanciful theories and wild speculations, Nicholson also proposed a novel theory about the structure of atoms. Niels Bohr, the Nobel prize-winning father of modern atomic theory, jumped off from this interesting idea to conceive his now-famous model of the atom.</p>
+        <p>What are we to make of this story? One might simply conclude that science is a collective and cumulative enterprise. That may be true, but there may be a deeper insight to be gleaned. We propose that science is constantly evolving, much as species of animals do. In biological systems, organisms may display new characteristics that result from random genetic mutations. In the same way, random, arbitrary or accidental mutations of ideas may help pave the way for advances in science. If mutations prove beneficial, then the animal or the scientific theory will continue to thrive and perhaps reproduce.</p>
+        <p>Support for this evolutionary view of behavioral innovation comes from many domains. Consider one example of an influential innovation in US horseracing. The so-called 'acey-deucy' stirrup placement, in which the rider's foot in his left stirrup is placed as much as 25 centimeters lower than the right, is believed to confer important speed advantages when turning on oval tracks. It was developed by a relatively unknown jockey named Jackie Westrope. Had Westrope conducted methodical investigations or examined extensive film records in a shrewd plan to outrun his rivals? Had he foreseen the speed advantage that would be conferred by riding acey-deucy? No. He suffered a leg injury, which left him unable to fully bend his left knee. His modification just happened to coincide with enhanced left-hand turning performance. This led to the rapid and widespread adoption of riding acey-deucy by many riders, a racing style which continues in today's thoroughbred racing.</p>
+        <p>Plenty of other stories show that fresh advances can arise from error, misadventure, and also pure serendipity -- a happy accident. For example, in the early 1970s, two employees of the company 3M each had a problem: Spencer Silver had a product -- a glue which was only slightly sticky -- and no use for it, while his colleague Art Fry was trying to figure out how to affix temporary bookmarks in his hymn book without damaging its pages. The solution to both these problems was the invention of the brilliantly simple yet phenomenally successful Post-it note. Such examples give lie to the claim that ingenious, designing minds are responsible for human creativity and invention. Far more banal and mechanical forces may be at work: forces that are fundamentally connected to the laws of science.</p>
+        <p>The notions of insight, creativity and genius are often invoked, but they remain vague and of doubtful scientific utility, especially when one considers the diverse and enduring contributions of individuals such as Plato, Leonardo da Vinci, Shakespeare, Beethoven, Galileo, Newton, Kepler, Curie, Pasteur and Edison. These notions merely label rather than explain the evolution of human innovations. We need another approach, and there is a promising candidate.</p>
+        <p>The Law of Effect was advanced by psychologist Edward Thorndike in 1898, some 40 years after Charles Darwin published his groundbreaking work on biological evolution, <em>On the Origin of Species</em>. This simple law holds that organisms tend to repeat successful behaviors and to refrain from performing unsuccessful ones. Just like Darwin's Law of Natural Selection, the Law of Effect involves an entirely mechanical process of variation and selection, without any end objective in sight.</p>
+        <p>Of course, the origin of human innovation demands much further study. In particular, the provenance of the raw material on which the Law of Effect operates is not as clearly known as that of the genetic mutations on which the Law of Natural Selection operates. The generation of novel ideas and behaviors may not be entirely random, but constrained by prior successes and failures -- of the current individual (such as Bohr) or of predecessors (such as Nicholson).</p>
+        <p>The time seems right for abandoning the naive notions of intelligent design and genius, and for scientifically exploring the true origins of creative behavior.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION (QUESTIONS IN ENGLISH) -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- QUESTIONS 27–31 Multiple Choice -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 27–31</div>
+                <div class="instruction-text">
+                    Choose the correct letter, <strong>A, B, C or D</strong>.<br>
+                    Write the correct letter in boxes <strong>27–31</strong> on your answer sheet.
+                </div>
+                <div class="question-block"><div class="question-text"><strong>27.</strong> The purpose of the first paragraph is to</div>
+                    <div class="mc-option"><label><input type="radio" name="q27" value="A"> A. defend particular ideas.</label><label><input type="radio" name="q27" value="B"> B. compare certain beliefs.</label><label><input type="radio" name="q27" value="C"> C. disprove a widely held view.</label><label><input type="radio" name="q27" value="D"> D. outline a common assumption.</label></div>
+                    <div id="exp-27" class="explanation-box"></div>
+                </div>
+                <div class="question-block"><div class="question-text"><strong>28.</strong> What are the writers doing in the second paragraph?</div>
+                    <div class="mc-option"><label><input type="radio" name="q28" value="A"> A. criticising an opinion</label><label><input type="radio" name="q28" value="B"> B. justifying a standpoint</label><label><input type="radio" name="q28" value="C"> C. explaining an approach</label><label><input type="radio" name="q28" value="D"> D. supporting an argument</label></div>
+                    <div id="exp-28" class="explanation-box"></div>
+                </div>
+                <div class="question-block"><div class="question-text"><strong>29.</strong> In the third paragraph, what do the writers suggest about Darwin and Einstein?</div>
+                    <div class="mc-option"><label><input type="radio" name="q29" value="A"> A. They represent an exception to a general rule.</label><label><input type="radio" name="q29" value="B"> B. Their way of working has been misunderstood.</label><label><input type="radio" name="q29" value="C"> C. They are an ideal which others should aspire to.</label><label><input type="radio" name="q29" value="D"> D. Their achievements deserve greater recognition.</label></div>
+                    <div id="exp-29" class="explanation-box"></div>
+                </div>
+                <div class="question-block"><div class="question-text"><strong>30.</strong> John Nicholson is an example of a person whose idea</div>
+                    <div class="mc-option"><label><input type="radio" name="q30" value="A"> A. established his reputation as an influential scientist.</label><label><input type="radio" name="q30" value="B"> B. was only fully understood at a later point in history.</label><label><input type="radio" name="q30" value="C"> C. laid the foundations for someone else's breakthrough.</label><label><input type="radio" name="q30" value="D"> D. initially met with scepticism from the scientific community.</label></div>
+                    <div id="exp-30" class="explanation-box"></div>
+                </div>
+                <div class="question-block"><div class="question-text"><strong>31.</strong> What is the key point of interest about the 'acey-deucy' stirrup placement?</div>
+                    <div class="mc-option"><label><input type="radio" name="q31" value="A"> A. the simple reason why it was invented</label><label><input type="radio" name="q31" value="B"> B. the enthusiasm with which it was adopted</label><label><input type="radio" name="q31" value="C"> C. the research that went into its development</label><label><input type="radio" name="q31" value="D"> D. the cleverness of the person who first used it</label></div>
+                    <div id="exp-31" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS 32–36 YES / NO / NOT GIVEN -->
+            <div class="quiz-card">
+                <div class="section-title">🔍 Questions 32–36</div>
+                <div class="instruction-text">
+                    In boxes <strong>32–36</strong> on your answer sheet, write<br>
+                    <strong>YES</strong> – if the statement agrees with the views of the writer<br>
+                    <strong>NO</strong> – if the statement contradicts the views of the writer<br>
+                    <strong>NOT GIVEN</strong> – if it is impossible to say what the writer thinks about this
+                </div>
+                <div id="yn-questions">
+                    <div class="question-block"><div class="question-text"><strong>32.</strong> Acknowledging people such as Plato or da Vinci as geniuses will help us understand the process by which great minds create new ideas.</div><div class="yn-radio-group"><label><input type="radio" name="q32" value="YES"> Yes</label><label><input type="radio" name="q32" value="NO"> No</label><label><input type="radio" name="q32" value="NOT GIVEN"> Not Given</label></div><div id="exp-32" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>33.</strong> The Law of Effect was discovered at a time when psychologists were seeking a scientific reason why creativity occurs.</div><div class="yn-radio-group"><label><input type="radio" name="q33" value="YES"> Yes</label><label><input type="radio" name="q33" value="NO"> No</label><label><input type="radio" name="q33" value="NOT GIVEN"> Not Given</label></div><div id="exp-33" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>34.</strong> The Law of Effect states that no planning is involved in the behaviour of organisms.</div><div class="yn-radio-group"><label><input type="radio" name="q34" value="YES"> Yes</label><label><input type="radio" name="q34" value="NO"> No</label><label><input type="radio" name="q34" value="NOT GIVEN"> Not Given</label></div><div id="exp-34" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>35.</strong> The Law of Effect sets out clear explanations about the sources of new ideas and behaviours.</div><div class="yn-radio-group"><label><input type="radio" name="q35" value="YES"> Yes</label><label><input type="radio" name="q35" value="NO"> No</label><label><input type="radio" name="q35" value="NOT GIVEN"> Not Given</label></div><div id="exp-35" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>36.</strong> Many scientists are now turning away from the notion of intelligent design and genius.</div><div class="yn-radio-group"><label><input type="radio" name="q36" value="YES"> Yes</label><label><input type="radio" name="q36" value="NO"> No</label><label><input type="radio" name="q36" value="NOT GIVEN"> Not Given</label></div><div id="exp-36" class="explanation-box"></div></div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS 37–40 Summary Completion -->
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 37–40</div>
+                <div class="instruction-text">
+                    Complete the summary using the list of words, <strong>A–G</strong>, below.<br>
+                    Write the correct letter, <strong>A–G</strong>, in boxes <strong>37–40</strong> on your answer sheet.
+                </div>
+                <div class="word-bank">
+                    <strong>Word list</strong><br>
+                    A. invention &nbsp;&nbsp; B. goals &nbsp;&nbsp; C. compromise &nbsp;&nbsp; D. mistakes &nbsp;&nbsp; E. luck &nbsp;&nbsp; F. inspiration &nbsp;&nbsp; G. experiments
+                </div>
+                <div class="summary-title"><strong>The origins of creative behaviour</strong></div>
+                <div style="font-size:0.73rem; line-height:1.65;">
+                    The traditional view of scientific discovery is that breakthroughs happen when a single great mind has sudden 
+                    <strong>37</strong> <span class="summary-select"><select id="sel-37"><option value="">-- select --</option><option value="F">F. inspiration</option><option value="A">A. invention</option><option value="D">D. mistakes</option><option value="E">E. luck</option><option value="B">B. goals</option><option value="C">C. compromise</option><option value="G">G. experiments</option></select></span>. 
+                    Although this can occur, it is not often the case. Advances are more likely to be the result of a longer process. In some cases, this process involves 
+                    <strong>38</strong> <span class="summary-select"><select id="sel-38"><option value="">-- select --</option><option value="D">D. mistakes</option><option value="F">F. inspiration</option><option value="E">E. luck</option><option value="A">A. invention</option><option value="B">B. goals</option><option value="C">C. compromise</option><option value="G">G. experiments</option></select></span>, 
+                    such as Nicholson's theory about proto-elements. In others, simple necessity may provoke innovation, as with Westrope's decision to modify the position of his riding stirrups. There is also often an element of 
+                    <strong>39</strong> <span class="summary-select"><select id="sel-39"><option value="">-- select --</option><option value="E">E. luck</option><option value="D">D. mistakes</option><option value="F">F. inspiration</option><option value="A">A. invention</option><option value="B">B. goals</option><option value="C">C. compromise</option><option value="G">G. experiments</option></select></span>, 
+                    for example, the coincidence of ideas that led to the invention of the Post-It note. With both the Law of Natural Selection and the Law of Effect, there may be no clear 
+                    <strong>40</strong> <span class="summary-select"><select id="sel-40"><option value="">-- select --</option><option value="B">B. goals</option><option value="E">E. luck</option><option value="D">D. mistakes</option><option value="F">F. inspiration</option><option value="A">A. invention</option><option value="C">C. compromise</option><option value="G">G. experiments</option></select></span> 
+                    involved, but merely a process of variation and selection.
+                </div>
+                <div id="exp-summary" class="explanation-box"></div>
+            </div>
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS (Cambridge 17 Test 2 Passage 3)
+    const CORRECT = {
+        q27: "D", q28: "A", q29: "A", q30: "C", q31: "A",
+        q32: "NO", q33: "NOT GIVEN", q34: "YES", q35: "NO", q36: "NOT GIVEN",
+        q37: "F", q38: "D", q39: "E", q40: "B"
+    };
+
+    let submitted = false;
+
+    function getRadioValue(name) {
+        let radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+    function getSelectValue(id) {
+        let sel = document.getElementById(id);
+        return sel ? sel.value : "";
+    }
+    function collectAnswers() {
+        return {
+            q27: getRadioValue("q27"), q28: getRadioValue("q28"), q29: getRadioValue("q29"), q30: getRadioValue("q30"), q31: getRadioValue("q31"),
+            q32: getRadioValue("q32"), q33: getRadioValue("q33"), q34: getRadioValue("q34"), q35: getRadioValue("q35"), q36: getRadioValue("q36"),
+            q37: getSelectValue("sel-37"), q38: getSelectValue("sel-38"), q39: getSelectValue("sel-39"), q40: getSelectValue("sel-40")
+        };
+    }
+
+    // DETAILED EXPLANATIONS IN VIETNAMESE
+    function getExplanationVN(qNum, userAns, correctAns) {
+        const detail = {
+            27: "✅ Đoạn 1 chỉ đưa ra niềm tin phổ biến: 'Scientific discovery is popularly believed to result from sheer genius...' mà không bác bỏ hay bảo vệ. → Mục đích là 'outline a common assumption' (phác họa một giả định chung). Đáp án đúng: D.",
+            28: "✅ Đoạn 2 viết: 'There may be some limited truth to this view. However, we believe it largely misrepresents...' → Họ đang chỉ trích (criticising) quan điểm đó. Đáp án đúng: A.",
+            29: "✅ Đoạn 3: 'Setting aside such greats as Darwin and Einstein... we suggest that innovation is more a process of trial and error' → Họ cho rằng Darwin và Einstein là ngoại lệ (exception) so với quy trình chung. Đáp án đúng: A.",
+            30: "✅ John Nicholson sai về 'proto-elements' nhưng có ý tưởng về cấu trúc nguyên tử; Niels Bohr đã dùng ý tưởng đó để phát triển mô hình nguyên tử. → 'laid the foundations for someone else's breakthrough'. Đáp án C.",
+            31: "✅ Kiểu bàn đạp acey-deucy được phát minh chỉ vì Jackie Westrope bị chấn thương chân, không thể gập đầu gối → lý do rất đơn giản. Đáp án A.",
+            32: "✅ Tác giả cho rằng các khái niệm 'thiên tài' chỉ gắn nhãn chứ không giải thích (notions merely label rather than explain). Do đó gọi họ là thiên tài không giúp hiểu quá trình. → NO.",
+            33: "✅ Định luật Hiệu ứng được công bố năm 1898, nhưng bài đọc không hề nói rằng các nhà tâm lý lúc đó đang tìm kiếm lý do khoa học cho sự sáng tạo. → NOT GIVEN.",
+            34: "✅ Bài đọc: 'Law of Effect involves an entirely mechanical process ... without any end objective in sight' → không có kế hoạch / mục tiêu rõ ràng. Vậy khẳng định 'no planning' là đúng. → YES.",
+            35: "✅ Bài đọc: 'the provenance of the raw material on which the Law of Effect operates is not as clearly known' → định luật này KHÔNG đưa ra giải thích rõ ràng về nguồn gốc ý tưởng mới. → NO.",
+            36: "✅ Đoạn cuối: 'The time seems right for abandoning...' nhưng không nói rằng nhiều nhà khoa học hiện đang làm điều đó. → NOT GIVEN.",
+            37: "✅ Quan điểm truyền thống cho rằng đột phá đến từ 'insight' (cái nhìn thấu suốt) ≈ inspiration. Đáp án F.",
+            38: "✅ Nicholson sai về proto-elements → 'mistakes'. Đáp án D.",
+            39: "✅ Post-it note là sự trùng hợp ngẫu nhiên (coincidence) = luck. Đáp án E.",
+            40: "✅ Cả hai định luật đều 'without any end objective' → không có mục tiêu rõ ràng = 'no clear goals'. Đáp án B."
+        };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = (userAns === "" || userAns === null) ? "(not answered)" : userAns;
+        if (qNum >= 37 && qNum <= 40) {
+            const wordMap = { "F":"inspiration", "D":"mistakes", "E":"luck", "B":"goals" };
+            const correctWord = wordMap[correctAns] || correctAns;
+            return `<strong>${status}</strong><br>Your choice: ${userDisplay} | Correct: ${correctAns} (${correctWord})<br><br><strong>📖 Explanation (Tiếng Việt):</strong> ${detail[qNum]}`;
+        }
+        return `<strong>${status}</strong><br>Your choice: ${userDisplay || "none"} | Correct: ${correctAns}<br><br><strong>📖 Explanation (Tiếng Việt):</strong> ${detail[qNum]}`;
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+        for (let i = 27; i <= 31; i++) {
+            let q = `q${i}`;
+            if (user[q] === CORRECT[q]) totalScore++;
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) { expDiv.innerHTML = getExplanationVN(i, user[q], CORRECT[q]); expDiv.classList.add("show"); }
+        }
+        for (let i = 32; i <= 36; i++) {
+            let q = `q${i}`;
+            if (user[q] === CORRECT[q]) totalScore++;
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) { expDiv.innerHTML = getExplanationVN(i, user[q], CORRECT[q]); expDiv.classList.add("show"); }
+        }
+        let summaryHtml = `<strong>📋 Summary answers (37–40)</strong><br>`;
+        let sumCorrect = 0;
+        for (let i = 37; i <= 40; i++) {
+            let q = `q${i}`;
+            let ok = (user[q] === CORRECT[q]);
+            if (ok) sumCorrect++;
+            const correctWord = {37:"F (inspiration)",38:"D (mistakes)",39:"E (luck)",40:"B (goals)"}[i];
+            summaryHtml += `<p><strong>${i}.</strong> Your: ${user[q] || 'not selected'} → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correctWord+')'}</p>`;
+        }
+        totalScore += sumCorrect;
+        let sumExp = document.getElementById("exp-summary");
+        if (sumExp) {
+            sumExp.innerHTML = summaryHtml + `<div style="margin-top:8px;"><strong>📖 Passage evidence:</strong> 37: 'insight' = inspiration; 38: Nicholson's wrong = mistakes; 39: coincidence = luck; 40: 'without any end objective' = no clear goals.</div>`;
+            sumExp.classList.add("show");
+        }
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 14`;
+        document.querySelectorAll('input[type="radio"], select, .btn-submit').forEach(el => { if (el.id !== "resetQuizBtn") el.disabled = true; });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        for (let i = 27; i <= 31; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            let e = document.getElementById(`exp-${i}`); if(e) e.classList.remove("show");
+        }
+        for (let i = 32; i <= 36; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            let e = document.getElementById(`exp-${i}`); if(e) e.classList.remove("show");
+        }
+        for (let i = 37; i <= 40; i++) {
+            let sel = document.getElementById(`sel-${i}`); if(sel) sel.value = "";
+        }
+        let sumExp = document.getElementById("exp-summary"); if(sumExp) sumExp.classList.remove("show");
+        document.querySelectorAll('input[type="radio"], select').forEach(el => el.disabled = false);
+        document.getElementById("submitBtn").disabled = false;
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+    }
+
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
